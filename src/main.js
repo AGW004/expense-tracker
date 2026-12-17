@@ -4,15 +4,30 @@ import renderSummary, { renderRows } from "./render.js";
 const expenses = [];
 
 document.querySelector("#addBtn").addEventListener("click", () => {
-  const description = document.querySelector("#desc").value.trim();
-  const cents = toCents(document.querySelector("#amount").value);
-  const category = document.querySelector("#category").value;
+  const message = document.querySelector("#message");
 
-  expenses.push({ description, cents, category });
+  try {
+    const description = document.querySelector("#desc").value.trim();
 
-  renderRows(expenses);
-  renderSummary(expenses);
+    if (!description) {
+      throw new Error("Please enter a description.");
+    }
 
-  document.querySelector("#desc").value = "";
-  document.querySelector("#amount").value = "";
+    const cents = toCents(document.querySelector("#amount").value);
+    const category = document.querySelector("#category").value;
+
+    expenses.push({ description, cents, category });
+
+    renderRows(expenses);
+    renderSummary(expenses);
+
+    document.querySelector("#desc").value = "";
+    document.querySelector("#amount").value = "";
+
+    message.textContent = "";
+    message.classList.remove("err");
+  } catch (error) {
+    message.textContent = error.message;
+    message.classList.add("err");
+  }
 });
